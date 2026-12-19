@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151d"><meta name="referrer" content="no-referrer">
+<title>url-crawler</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./192.png"><link rel="apple-touch-icon" href="./192.png">
+<link rel="stylesheet" href="./style.css">
+<article><header><img src="./192.png" alt="" width="40" height="40"><h1>url-crawler</h1><button id="install" hidden aria-label="Instal·la" title="Instal·la">↓</button></header>
+<form autocomplete="off"><input type="url" id="url" required maxlength="4096" aria-label="URL" placeholder="URL" pattern="https://.+" autocomplete="off" spellcheck="false" autocapitalize="none"><button aria-label="Continua">→</button></form>
+<progress hidden max="100" aria-label="Progrés"></progress><progress id="network" hidden max="1" aria-label="Descàrrega"></progress><p role="alert"></p>
+<a hidden download="resultats.m3u" aria-label="Descarrega">↓</a><main></main></article>
+<script src="./app.js"></script></html>
