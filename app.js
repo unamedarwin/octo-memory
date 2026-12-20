@@ -14,10 +14,30 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').cat
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('#install').hidden=false})
 $('#install').onclick=async()=>{await installEvent.prompt();$('#install').hidden=true}
 addEventListener('pageshow',()=>entry.value='')
+function sourceLabel(href){
+ const u=new URL(href)
+ const path=u.pathname.split('/').pop().replace(/\.(php|html)$/i,'').replaceAll('-',' ')
+ const name=u.searchParams.get('event')||(u.searchParams.get('id')?'ID '+u.searchParams.get('id'):path)
+ const server=u.searchParams.get('server')
+ return [u.hostname,name&&name[0].toUpperCase()+name.slice(1),server&&'S'+server].filter(Boolean).join(' · ').replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,200)
+}
 function render(rows){
  const lines=['#EXTM3U'];$('main').replaceChildren()
- rows.forEach(({url:u,size},i)=>{
-  lines.push('#EXTINF:-1,URL '+(i+1)+(size?' · '+size:''),u)
+ const num=n=>n.toLocaleString('ca-ES',{maximumFractionDigits:2,useGrouping:false})
+ rows.forEach(({url:u,sources=[],w,h,fps,bitrate,master,peak,estimated},i)=>{
+  const rate=bitrate>=1000000?num(bitrate/1000000)+' Mb/s':Math.round(bitrate/1000)+' kb/s'
+  const size=(master?'màx. ':'')+[w&&h?w+'×'+h:'—',fps?num(fps)+' FPS':'— FPS',
+   bitrate?(estimated?'≈':peak?'pic ':'')+rate:'— kb/s'].join(' · ')
+  const refs=document.createElement('nav')
+  const names=[]
+  for(const href of sources){
+   if(!/^https:\/\//i.test(href))continue
+   const a=document.createElement('a')
+   a.href=href;a.target='_blank';a.rel='noopener noreferrer'
+   a.textContent=sourceLabel(href);a.title=href
+   names.push(a.textContent);refs.append(a)
+  }
+  lines.push('#EXTINF:-1,'+(names.join(' / ')||'URL '+(i+1))+' · '+size,u)
   const s=document.createElement('section')
   s.innerHTML='<input readonly aria-label="URL"><button aria-label="Copia">⧉</button>'
   s.firstChild.value=u
@@ -25,7 +45,7 @@ function render(rows){
   label.textContent=size||'—'
   s.insertBefore(label,s.lastChild)
   s.lastChild.onclick=async function(){s.firstChild.select();try{await navigator.clipboard.writeText(u);this.textContent='✓'}catch{}}
-  $('main').append(s)
+  const item=document.createElement('div');item.append(refs,s);$('main').append(item)
  })
  if(link.hasAttribute('href')) URL.revokeObjectURL(link.href)
  link.hidden=!rows.length

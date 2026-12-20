@@ -1,4 +1,4 @@
-const prefix='url-crawler:'+self.registration.scope+':',key=prefix+'v6'
+const prefix='url-crawler:'+self.registration.scope+':',key=prefix+'v8-sources'
 const files=['style.css','./','index.html','manifest.webmanifest','192.png','512.png','app.js','worker.js','resolution.js','engine.js','config.js']
 self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(files)).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==key).map(k=>caches.delete(k)))).then(()=>clients.claim()))

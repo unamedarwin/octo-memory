@@ -4,3 +4,9 @@
 #network{height:3px;margin:0;accent-color:#aec7ff}#network::-webkit-progress-value{background:#aec7ff}
 
 section span{color:#9af2d9;font:600 14px system-ui;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+@media(max-width:680px){section{flex-wrap:wrap}section span{order:-1;flex:0 0 100%;white-space:normal}}
+
+main>div{margin-top:20px}main nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+main nav a:not([hidden]){display:inline-block;background:transparent;color:#c5defa;font:500 14px system-ui;padding:2px 0;margin:0;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+main nav a:hover{color:#9af2d9}main section{margin-top:0}
